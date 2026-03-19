@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Senger Detailing</title>
+
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+			scroll-behavior: smooth;
+		}
+
+		body {
+			font-family: Arial;
+			background: #0f0f0f;
+			color: white;
+		}
+
+		/* HEADER */
+		header {
+			position: fixed;
+			width: 100%;
+			background: rgba(0, 0, 0, 0.9);
+			display: flex;
+			justify-content: space-between;
+			padding: 15px 10%;
+			z-index: 1000;
+		}
+
+		nav a {
+			color: white;
+			margin-left: 20px;
+			text-decoration: none;
+		}
+
+		nav a:hover {
+			color: #00bfff;
+		}
+
+		/* HERO */
+		.hero {
+			height: 100vh;
+			background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+				url('https://images.unsplash.com/photo-1552519507-da3b142c6e3d');
+			background-size: cover;
+			background-position: center;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			text-align: center;
+		}
+
+		.hero h2 {
+			font-size: 45px;
+		}
+
+		.btn {
+			margin-top: 20px;
+			padding: 12px 25px;
+			background: #00bfff;
+			border: none;
+			border-radius: 5px;
+			cursor: pointer;
+		}
+
+		/* SEÇÕES */
+		.section {
+			padding: 100px 10%;
+		}
+
+		.cards {
+			display: flex;
+			gap: 20px;
+			flex-wrap: wrap;
+		}
+
+		.card {
+			flex: 1;
+			min-width: 250px;
+			background: #1c1c1c;
+			padding: 20px;
+			border-radius: 10px;
+			transition: 0.3s;
+		}
+
+		.card h3 {
+			margin-bottom: 15px;
+		}
+
+		.card:hover {
+			transform: scale(1.05);
+		}
+
+		.preco {
+			margin-top: 10px;
+			color: #00bfff;
+		}
+
+		/* GALERIA */
+		.grid-galeria {
+			display: flex;
+			gap: 20px;
+			margin: 40px 0;
+			flex-wrap: wrap;
+		}
+
+		.item {
+			width: 30%;
+			overflow: hidden;
+			border-radius: 12px;
+		}
+
+		.item img {
+			width: 100%;
+			height: 220px;
+			object-fit: cover;
+			border-radius: 12px;
+			transition: 0.3s;
+		}
+
+		.item img:hover {
+			transform: scale(1.05);
+		}
+
+		/* CONTATO */
+		.contato {
+			text-align: center;
+		}
+
+		/* WHATSAPP */
+		.whatsapp {
+			position: fixed;
+			bottom: 20px;
+			right: 20px;
+			background: #25d366;
+			padding: 15px;
+			border-radius: 50%;
+			cursor: pointer;
+		}
+
+		/* FOOTER */
+		footer {
+			text-align: center;
+			padding: 20px;
+			background: #000;
+			color: #777;
+		}
+
+		/* RESPONSIVO */
+		@media (max-width: 768px) {
+			.item {
+				width: 100%;
+			}
+
+			.hero h2 {
+				font-size: 30px;
+			}
+		}
+	</style>
+</head>
+
+<body>
+
+	<header>
+		<h1>Senger Detailing</h1>
+		<nav>
+			<a href="#inicio">Início</a>
+			<a href="#servicos">Serviços</a>
+			<a href="#contato">Contato</a>
+		</nav>
+	</header>
+
+	<section class="hero" id="inicio">
+		<div>
+			<h2>Seu carro como novo</h2>
+			<p>Estética automotiva premium</p>
+			<a href="#servicos">
+				<button class="btn">Ver Serviços</button>
+			</a>
+		</div>
+	</section>
+
+	<section class="section" id="servicos">
+		<h2>Serviços</h2>
+
+		<!-- GALERIA -->
+		<div class="grid-galeria">
+			<div class="item">
+				<img src="fotobmw.jpeg">
+			</div>
+			<div class="item">
+				<img src="foto2.jpeg">
+			</div>
+			<div class="item">
+				<img src="foto3.jpeg">
+			</div>
+		</div>
+
+		<!-- CARDS -->
+		<div class="cards">
+
+			<!-- Lavagem Simples -->
+			<div class="card">
+				<h3>Lavagem Simples</h3>
+
+				<p>Ideal para manutenção rápida do veículo.</p>
+
+				<ul>
+					<li>✔ Limpeza interna e externa simples</li>
+					<li>✔ Limpeza de painel e portas com APC</li>
+					<li>✔ Aspiração interna</li>
+					<li>✔ Selante nos pneus</li>
+				</ul>
+
+				<div class="preco">Médio: R$65 | Grande: R$75</div>
+				<button class="btn" onclick="whatsapp()">Agendar</button>
+			</div>
+
+			<!-- Lavagem Completa -->
+			<div class="card">
+				<h3>Lavagem Completa</h3>
+				<p>Limpeza mais profunda com melhor acabamento.</p>
+
+				<ul>
+					<li>✔ Limpeza interna e externa completa</li>
+					<li>✔ Limpeza de painel e portas com APC</li>
+					<li>✔ Aspiração detalhada</li>
+					<li>✔ Condicionamento dos plásticos</li>
+					<li>✔ Aplicação de cera líquida</li>
+				</ul>
+
+				<div class="preco">Médio: R$110 | Grande: R$140</div>
+				<button class="btn" onclick="whatsapp()">Agendar</button>
+			</div>
+
+			<!-- Lavagem Detalhada -->
+			<div class="card">
+				<h3>Lavagem Detalhada</h3>
+				<p>Serviço premium com alto nível de cuidado.</p>
+
+				<ul>
+					<li>✔ Lavagem externa detalhada</li>
+					<li>✔ Limpeza interna com APC</li>
+					<li>✔ Aspiração completa</li>
+					<li>✔ Proteção dos plásticos internos</li>
+					<li>✔ Revitalização dos plásticos externos</li>
+					<li>✔ Aplicação de proteçao por 5 meses</li>
+				</ul>
+
+				<div class="preco">Médio: R$150 | Grande: R$185</div>
+				<button class="btn" onclick="whatsapp()">Agendar</button>
+			</div>
+
+			<!-- Lavagem Detalhada Plus -->
+			<div class="card">
+				<h3>Lavagem Detalhada Plus</h3>
+				<p>O serviço mais completo, com proteção prolongada.</p>
+
+				<ul>
+					<li>✔ Inclui tudo da lavagem detalhada</li>
+					<li>✔ Descontaminação da pintura</li>
+					<li>✔ Proteção com durabilidade de até 8 meses</li>
+				</ul>
+
+				<div class="preco">Médio: R$200 | Grande: R$245</div>
+				<button class="btn" onclick="whatsapp()">Agendar</button>
+			</div>
+
+		</div>
+
+		<!-- INFO -->
+		<div style="margin-top:40px; background:#111; padding:20px; border-radius:10px;">
+			<h3>Informações Importantes</h3>
+			<p>✔ Atendimento com horário marcado</p>
+			<p>✔ Valores podem variar conforme o estado do veículo</p>
+			<p>✔ Utilizamos produtos profissionais</p>
+			<p>✔ Para serviços adicionais, consultar via WhatsApp</p>
+		</div>
+
+	</section>
+
+	<section class="section contato" id="contato">
+		<h2>Contato</h2>
+		<p>Clique no botão abaixo para falar conosco:</p>
+		<button class="btn" onclick="whatsapp()">Falar no WhatsApp</button>
+	</section>
+
+	<footer>
+		<p>© 2026 Senger Detailing</p>
+	</footer>
+
+	<div class="whatsapp" onclick="whatsapp()">💬</div>
+
+	<script>
+		function whatsapp() {
+			window.open("https://wa.me/5515996702910?text=Olá,%20Tudo%20bem?%20gostaria%20de%20agendar%20um%20serviço", "_blank");
+		}
+	</script>
+
+</body>
+
+</html>
+```
